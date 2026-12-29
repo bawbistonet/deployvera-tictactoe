@@ -131,13 +131,13 @@ def measured_config():
     }
 
 
-GAME_PAGE = """&lt;!doctype html&gt;
-&lt;html lang="zh-CN"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-&lt;title&gt;井字棋小游戏&lt;/title&gt;
-&lt;style&gt;
+GAME_PAGE = """<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>井字棋小游戏</title>
+<style>
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#e2e8f0}
 main{text-align:center;padding:24px}
 h1{margin:0 0 6px;font-size:28px}
@@ -150,38 +150,38 @@ p.sub{color:#94a3b8;margin:0 0 18px}
 button.act{padding:10px 20px;border-radius:10px;border:0;background:#38bdf8;color:#082f49;font-weight:700;cursor:pointer;margin-right:8px}
 a{color:#38bdf8}
 .score{color:#94a3b8;font-size:14px;margin-top:12px}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;main&gt;
-&lt;h1&gt;井字棋&lt;/h1&gt;
-&lt;p class="sub"&gt;你执 X，电脑执 O，先连成一线者胜。&lt;/p&gt;
-&lt;div id="board"&gt;&lt;/div&gt;
-&lt;div id="status"&gt;轮到你落子（X）&lt;/div&gt;
-&lt;button class="act" id="restart"&gt;重新开始&lt;/button&gt;
-&lt;a href="/config"&gt;看容器实测配置页 →&lt;/a&gt;
-&lt;div class="score" id="score"&gt;&lt;/div&gt;
-&lt;/main&gt;
-&lt;script&gt;
+</style>
+</head>
+<body>
+<main>
+<h1>井字棋</h1>
+<p class="sub">你执 X，电脑执 O，先连成一线者胜。</p>
+<div id="board"></div>
+<div id="status">轮到你落子（X）</div>
+<button class="act" id="restart">重新开始</button>
+<a href="/config">看容器实测配置页 →</a>
+<div class="score" id="score"></div>
+</main>
+<script>
 const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 let board, over, score={x:0,o:0,d:0};
 const boardEl=document.getElementById('board'), statusEl=document.getElementById('status'), scoreEl=document.getElementById('score');
-function winner(b){for(const L of lines){const [a,c,d]=L; if(b[a]&amp;&amp;b[a]===b[c]&amp;&amp;b[a]===b[d]) return b[a];} return b.every(v=&gt;v)?'D':null;}
+function winner(b){for(const L of lines){const [a,c,d]=L; if(b[a]&&b[a]===b[c]&&b[a]===b[d]) return b[a];} return b.every(v=>v)?'D':null;}
 function bestMove(b){ // minimax for O, with occasional mistake so beginners can win
   function scorePos(bb,turn){const w=winner(bb); if(w==='O')return 10; if(w==='X')return -10; if(w==='D')return 0;
-    let vals=[]; for(let i=0;i&lt;9;i++){if(!bb[i]){bb[i]=turn; vals.push(scorePos(bb,turn==='O'?'X':'O')); bb[i]='';}}
+    let vals=[]; for(let i=0;i<9;i++){if(!bb[i]){bb[i]=turn; vals.push(scorePos(bb,turn==='O'?'X':'O')); bb[i]='';}}
     return turn==='O'?Math.max(...vals):Math.min(...vals);}
   let best=-Infinity, moves=[];
-  for(let i=0;i&lt;9;i++){if(!b[i]){b[i]='O'; const v=scorePos(b,'X'); b[i]=''; if(v&gt;best){best=v;moves=[i];} else if(v===best)moves.push(i);}}
-  if(Math.random()&lt;0.35 &amp;&amp; moves.length&gt;1) return moves[Math.floor(Math.random()*moves.length)];
+  for(let i=0;i<9;i++){if(!b[i]){b[i]='O'; const v=scorePos(b,'X'); b[i]=''; if(v>best){best=v;moves=[i];} else if(v===best)moves.push(i);}}
+  if(Math.random()<0.35 && moves.length>1) return moves[Math.floor(Math.random()*moves.length)];
   // 35% of the time pick a random legal move instead (mate moves still found half the time via moves)
-  const legal=moves.length?moves:b.map((v,i)=&gt;v?'':i).filter(v=&gt;v!=='');
+  const legal=moves.length?moves:b.map((v,i)=>v?'':i).filter(v=>v!=='');
   return legal[Math.floor(Math.random()*legal.length)];
 }
 function render(){
   boardEl.innerHTML='';
-  board.forEach((v,i)=&gt;{const btn=document.createElement('button');btn.className='cell';btn.textContent=v;
-    btn.disabled=!!v||over; btn.onclick=()=&gt;play(i); boardEl.appendChild(btn);});
+  board.forEach((v,i)=>{const btn=document.createElement('button');btn.className='cell';btn.textContent=v;
+    btn.disabled=!!v||over; btn.onclick=()=>play(i); boardEl.appendChild(btn);});
   scoreEl.textContent=`胜 X：${score.x} · 胜 O：${score.o} · 平局：${score.d}`;
 }
 function play(i){
@@ -202,9 +202,9 @@ function play(i){
 function reset(){board=Array(9).fill('');over=false;statusEl.textContent='轮到你落子（X）';render();}
 document.getElementById('restart').onclick=reset;
 reset();
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+</script>
+</body>
+</html>
 """
 
 
@@ -227,13 +227,13 @@ def config_page(cfg):
         ("监听端口 ($PORT)", cfg["port_listening"]),
     ]
     trs = "\n".join(
-        f"&lt;tr&gt;&lt;th&gt;{html.escape(k)}&lt;/th&gt;&lt;td&gt;{html.escape(str(v))}&lt;/td&gt;&lt;/tr&gt;" for k, v in rows
+        f"<tr><th>{html.escape(k)}</th><td>{html.escape(str(v))}</td></tr>" for k, v in rows
     )
-    return f"""&lt;!doctype html&gt;
-&lt;html lang="zh-CN"&gt;
-&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-&lt;title&gt;容器实测配置&lt;/title&gt;
-&lt;style&gt;
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>容器实测配置</title>
+<style>
 body{{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0f172a;color:#e2e8f0}}
 main{{max-width:720px;margin:0 auto;padding:28px 20px}}
 h1{{font-size:24px}} p{{color:#94a3b8}}
@@ -241,13 +241,13 @@ table{{width:100%;border-collapse:collapse;background:#1e293b;border-radius:12px
 th,td{{text-align:left;padding:11px 14px;border-bottom:1px solid #334155;font-size:15px}}
 th{{color:#94a3b8;font-weight:600;width:42%}}
 a{{color:#38bdf8}}
-&lt;/style&gt;&lt;/head&gt;
-&lt;body&gt;&lt;main&gt;
-&lt;h1&gt;容器实测配置&lt;/h1&gt;
-&lt;p&gt;下面是这个容器进程在运行时实测到的指标（每次打开页面重新测量出口 IP 等实时项）。只显示指标，不显示环境变量或任何凭据。&lt;/p&gt;
-&lt;table&gt;{trs}&lt;/table&gt;
-&lt;p&gt;&lt;a href="/"&gt;← 回到井字棋小游戏&lt;/a&gt; · &lt;a href="/api/config"&gt;JSON 版本&lt;/a&gt;&lt;/p&gt;
-&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;
+</style></head>
+<body><main>
+<h1>容器实测配置</h1>
+<p>下面是这个容器进程在运行时实测到的指标（每次打开页面重新测量出口 IP 等实时项）。只显示指标，不显示环境变量或任何凭据。</p>
+<table>{trs}</table>
+<p><a href="/">← 回到井字棋小游戏</a> · <a href="/api/config">JSON 版本</a></p>
+</main></body></html>
 """
 
 
